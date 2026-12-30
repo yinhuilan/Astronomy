@@ -1,0 +1,4 @@
+interface:
+  display_name: "星空照片标注"
+  short_description: "校准星点，标注星座、星云与星系，导出高清图片和离线互动星图"
+  default_prompt: "请用 $annotate-night-sky 给这张星空照片标注星云、星系和星座，输出高清图和可缩放的互动星图。"

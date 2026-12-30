@@ -1,10 +1,36 @@
-# Codex 技能集
+# Astronomy · 星空照片标注
 
-## 天文
+[星空照片标注](./天文/annotate-night-sky/SKILL.md) 是一个 Codex 技能。给它一张星空、银河或堆栈成片，就能在原有构图上标出天体，另存**高清 JPG 标注图**和**离线 HTML 互动星图**。技能自带星表，在本地匹配星点。
 
-[星空照片标注 · annotate-night-sky](./天文/annotate-night-sky/SKILL.md) 可以在你拍摄的星野、银河和堆栈照片上标注天体，生成中文高清 JPG 和可离线查看的互动 HTML。照片与星表在本地进行匹配。
+## 快速开始
 
-> 请用 $annotate-night-sky 标出这张照片里的星云、星系和星座。把只能确定位置的暗弱目标单独放一层，另存高清图和互动星图。
+下面两段分别用于安装和使用。点击代码块右上角的复制按钮，粘贴到 **Codex 对话框**发送即可。
+
+### 1. 安装技能（首次使用）
+
+```text
+请使用 $skill-installer 从 GitHub 安装星空照片标注技能。
+仓库：yinhuilan/Astronomy
+路径：天文/annotate-night-sky
+
+请检查 Python 3、NumPy、Pillow、Node.js、Playwright 和 Chrome 或 Chromium 是否可用，帮我配置缺失的依赖。若已安装同名技能，请保留现有版本。完成后告诉我检查结果。
+```
+
+### 2. 上传照片并生成星图
+
+安装完成后，新建一个 Codex 对话，附上自己的星空照片或提供本地文件路径，再发送下面这段话。首次体验建议选用星点清晰、保留完整构图的高质量 JPEG。
+
+```text
+请用 $annotate-night-sky 标注这张星空照片。
+先用参考星校准并核对位置，再标出星云、星系、星团、星座和主要亮星。
+用中文名称和常用天体编号标注，画出星座连线，避开地景和山脊。
+只知道星表位置、照片中难以辨认的目标，请放在默认关闭的暗弱目标图层。
+请保留原片，另存高清 JPG 标注图和可离线打开的 HTML 互动星图，并告诉我文件保存在哪里。
+```
+
+### 3. 查看结果
+
+打开 JPG 查看整张标注图。用浏览器打开 HTML，点击名称定位天体，滚轮或双指缩放，拖动画面平移。点击「看原图」可对照无标注底图。
 
 | 图层 | 内容 |
 | --- | --- |
@@ -12,11 +38,26 @@
 | 星座、亮星与星团 | 星座连线、名称与辨认提示 |
 | 暗弱目标 | 虚线标示星表位置，互动版默认关闭 |
 
-互动图支持点击定位、拖动、滚轮或双指缩放、开关图层和查看无标注底图。导出文件会内嵌 JPEG，分享前请检查照片中的位置等元数据。
+互动图会内嵌 JPEG。分享 HTML 前，请检查照片是否包含不想公开的拍摄地点等元数据。
 
-### 安装
+## 手动安装（可选）
 
-下载并解压仓库，或将仓库克隆到本地。在仓库根目录执行以下命令，适用于 macOS 或 Linux。若已经安装同名技能，命令会保留现有版本。
+1. 点击仓库首页的 **Code → Download ZIP**，或[直接下载 ZIP](https://github.com/yinhuilan/Astronomy/archive/refs/heads/main.zip)。
+2. 解压后进入「天文」目录，将整个 `annotate-night-sky` 文件夹复制到下表对应的目录。保留其中的脚本、星表和模板。
+3. 确认目录结构为 `skills/annotate-night-sky/SKILL.md`。若已存在同名技能，先备份再决定是否替换。
+4. 新建 Codex 对话，检查下方运行依赖，然后按第 2 步上传照片并使用。
+
+| 系统 | 默认技能目录 |
+| --- | --- |
+| macOS / Linux | `~/.codex/skills/` |
+| Windows | `%USERPROFILE%\.codex\skills\` |
+
+如果设置过 `CODEX_HOME`，请使用该目录下的 `skills` 文件夹。
+
+<details>
+<summary>macOS / Linux 命令行安装</summary>
+
+在解压后的仓库根目录执行以下命令。若已经安装同名技能，命令会保留现有版本。
 
 ```sh
 skills="${CODEX_HOME:-$HOME/.codex}/skills"
@@ -26,9 +67,9 @@ if [ ! -e "$skills/annotate-night-sky" ]; then
 fi
 ```
 
-在新的 Codex 会话中附上照片，或提供本地照片路径，输入上面的示例请求。只需安装技能目录，星表已随附。
+</details>
 
-### 环境与适用范围
+## 环境与适用范围
 
 - 星点测量和投影使用 Python 3、NumPy、Pillow。互动图导出使用 Node.js。高清 JPG 还需要 Playwright 和 Chrome 或 Chromium。
 - 内置脚本适合能辨认参考星的直线投影星空照片。需要先由 Codex 识别参考星，或利用已有的天球坐标解。鱼眼、拼接或过窄视场可能需要其他解算方式。
